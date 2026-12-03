@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.24)
+project(multispy_wrapper C)
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+  message(FATAL_ERROR "The game is 32-bit: configure with -A Win32")
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Our msvfw32.dll: goes next to DATA\spy32.exe (the Director projector imports msvfw32.dll) and hooks it.
+add_library(msvfw32 SHARED src/main.c src/forward.c src/hooks.c src/audio.c src/present.c src/log.c src/msvfw32.def)
+set_target_properties(msvfw32 PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/msvfw32 ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/msvfw32)
+target_compile_definitions(msvfw32 PRIVATE WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+target_compile_options(msvfw32 PRIVATE /W3 /utf-8)
+target_link_libraries(msvfw32 PRIVATE psapi winmm dxguid d3d11 dxgi dwmapi)
+
+# Multispy.exe: starts DATA\spy32.exe. Gets the game's icon from extracted/ or game/ (tools/build.py).
+add_executable(launcher WIN32 ../launcher/launcher.c)
+set(GAME_ICON ${CMAKE_SOURCE_DIR}/../extracted/multispy.ico)
+if(NOT EXISTS ${GAME_ICON})
+  set(GAME_ICON ${CMAKE_SOURCE_DIR}/../game/multispy.ico)
+endif()
+if(EXISTS ${GAME_ICON})
+  file(WRITE ${CMAKE_BINARY_DIR}/launcher.rc "1 ICON \"${GAME_ICON}\"\n")
+  target_sources(launcher PRIVATE ${CMAKE_BINARY_DIR}/launcher.rc)
+endif()
+set_target_properties(launcher PROPERTIES OUTPUT_NAME Multispy RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/launcher)
+target_compile_definitions(launcher PRIVATE _CRT_SECURE_NO_WARNINGS)
+target_compile_options(launcher PRIVATE /W3 /utf-8)
