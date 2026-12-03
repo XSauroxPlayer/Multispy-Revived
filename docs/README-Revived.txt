@@ -1,5 +1,6 @@
 MULTISPY - REVIVED
 https://github.com/XSauroxPlayer/Multispy-Revived
+Support / Supporto: https://ko-fi.com/xsauroxplayer
 
 Multispy (Fiat Multipla promotional CD-ROM, 1998) for Windows 10 and 11.
 No installation (not even QuickTime) and no CD needed: run Multispy.exe.

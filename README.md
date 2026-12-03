@@ -2,6 +2,8 @@
 
 *[Leggi in italiano](README.it.md)*
 
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xsauroxplayer)
+
 ![The detectives' menu, full screen at 1920x1440](docs/screenshot.png)
 
 **Multispy** (1998), the promotional CD-ROM game of the Fiat Multipla, a Macromedia Director 6 adventure with six
@@ -94,3 +96,7 @@ It refuses to start while `spy32.exe` is running. Environment variables read by 
 
 The code in this repository is under the [MIT License](LICENSE). Multispy and its data belong to their rights
 holders.
+
+## Support
+
+This project is free. If it is useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/xsauroxplayer).
